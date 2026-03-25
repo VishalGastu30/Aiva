@@ -1,0 +1,161 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email        String   @unique
+  name         String?
+  passwordHash String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  sessions  Session[]
+  analyses  AnalysisRun[]
+}
+
+model Session {
+  id        String   @id @default(uuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  startedAt DateTime @default(now())
+  endedAt   DateTime?
+  device    String?
+  ipAddress String?
+
+  analyses  AnalysisRun[]
+}
+
+model AnalysisRun {
+  id          String   @id @default(uuid())
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id])
+  sessionId   String?
+  session     Session? @relation(fields: [sessionId], references: [id])
+  
+  overallScore Int
+  status       String   @default("COMPLETED") // COMPLETED, FAILED, PROCESSING
+  
+  createdAt   DateTime @default(now())
+
+  // One-to-one relations to input data
+  bodyMetrics      BodyMetrics?
+  lifestyleMetrics LifestyleMetrics?
+  riskSignals      RiskSignals?
+  optionalData     OptionalHealthData?
+
+  // One-to-many relations to output data
+  diseaseRisks     DiseaseRisk[]
+  recommendations  Recommendation[]
+  doctorSummary    DoctorSummary?
+  simulations      WhatIfSimulation[]
+}
+
+model BodyMetrics {
+  id            String      @id @default(uuid())
+  analysisRunId String      @unique
+  analysisRun   AnalysisRun @relation(fields: [analysisRunId], references: [id], onDelete: Cascade)
+  
+  height        Float
+  weight        Float
+  bmi           Float
+  age           Int
+  sex           String
+  restingHr     Int?
+}
+
+model LifestyleMetrics {
+  id            String      @id @default(uuid())
+  analysisRunId String      @unique
+  analysisRun   AnalysisRun @relation(fields: [analysisRunId], references: [id], onDelete: Cascade)
+  
+  sleep         Float
+  water         String
+  exercise      String
+  stress        Int
+  screentime    Float
+  dietType      String
+  meals         String
+  lateeating    String
+}
+
+model RiskSignals {
+  id            String      @id @default(uuid())
+  analysisRunId String      @unique
+  analysisRun   AnalysisRun @relation(fields: [analysisRunId], references: [id], onDelete: Cascade)
+  
+  smoking       String
+  alcohol       String
+  meds          String
+  familyHistory String[]
+  currentConds  String[]
+}
+
+model OptionalHealthData {
+  id            String      @id @default(uuid())
+  analysisRunId String      @unique
+  analysisRun   AnalysisRun @relation(fields: [analysisRunId], references: [id], onDelete: Cascade)
+  
+  hasOther      Boolean
+  otherName     String?
+  treatment     String?
+}
+
+model DiseaseRisk {
+  id            String      @id @default(uuid())
+  analysisRunId String      
+  analysisRun   AnalysisRun @relation(fields: [analysisRunId], references: [id], onDelete: Cascade)
+  
+  diseaseName   String
+  riskPercent   Float
+  riskLevel     String      // Low, Moderate, High, Critical
+  description   String?
+
+  factors       FactorBreakdown[]
+}
+
+model FactorBreakdown {
+  id            String      @id @default(uuid())
+  diseaseRiskId String      
+  diseaseRisk   DiseaseRisk @relation(fields: [diseaseRiskId], references: [id], onDelete: Cascade)
+  
+  condition     String
+  weight        Float
+}
+
+model Recommendation {
+  id            String      @id @default(uuid())
+  analysisRunId String      
+  analysisRun   AnalysisRun @relation(fields: [analysisRunId], references: [id], onDelete: Cascade)
+  
+  type          String      // HABIT_STOP, HABIT_START, MEDICAL
+  description   String
+  priority      Int         // 1 (Highest) to 5
+}
+
+model DoctorSummary {
+  id            String      @id @default(uuid())
+  analysisRunId String      @unique
+  analysisRun   AnalysisRun @relation(fields: [analysisRunId], references: [id], onDelete: Cascade)
+  
+  llmGeneratedText String   // The response from Qwen2.5
+  confidence       Float?
+  generatedAt      DateTime @default(now())
+}
+
+model WhatIfSimulation {
+  id            String      @id @default(uuid())
+  analysisRunId String      
+  analysisRun   AnalysisRun @relation(fields: [analysisRunId], references: [id], onDelete: Cascade)
+  
+  scenarioName  String      // e.g., "If I lose 5kg"
+  targetMetric  String      // e.g., "weight"
+  targetValue   String      // e.g., "73"
+  
+  projectedRisk String      // JSON string of the projected disease risks
+  createdAt     DateTime @default(now())
+}

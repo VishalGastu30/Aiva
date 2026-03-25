@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#ffb68d",
+              "primary-container": "#ff6a2a",
+              "on-tertiary": "#532200",
+              "tertiary-container": "#e97b32",
+              "primary": "#ffb59a",
+              "outline": "#a98a7f",
+              "tertiary-fixed": "#ffdbc9",
+              "surface-container": "#221f1d",
+              "on-tertiary-container": "#542300",
+              "primary-fixed": "#ffdbcf",
+              "surface-variant": "#373432",
+              "on-primary-fixed": "#380d00",
+              "secondary-fixed": "#ffdbd1",
+              "surface": "#151311",
+              "on-background": "#e8e1dd",
+              "background": "#151311",
+              "error": "#ffb4ab",
+              "surface-container-high": "#2c2927",
+              "on-primary-container": "#5c1b00",
+              "on-primary-fixed-variant": "#802a00",
+              "on-secondary-fixed-variant": "#862300",
+              "inverse-on-surface": "#33302d",
+              "secondary-container": "#a22d02",
+              "surface-dim": "#151311",
+              "surface-container-lowest": "#100e0c",
+              "surface-container-low": "#1d1b19",
+              "on-secondary-fixed": "#3a0a00",
+              "error-container": "#93000a",
+              "secondary": "#ffb59f",
+              "secondary-fixed-dim": "#ffb59f",
+              "on-error-container": "#ffdad6",
+              "tertiary": "#ffb68d",
+              "outline-variant": "#5a4138",
+              "on-surface-variant": "#e2bfb3",
+              "on-tertiary-fixed-variant": "#763300",
+              "on-secondary-container": "#ffbeac",
+              "inverse-primary": "#a83900",
+              "primary-fixed-dim": "#ffb59a",
+              "surface-container-highest": "#373432",
+              "inverse-surface": "#e8e1dd",
+              "on-error": "#690005",
+              "surface-bright": "#3c3936",
+              "on-primary": "#5b1b00",
+              "on-surface": "#e8e1dd",
+              "on-tertiary-fixed": "#331200",
+              "on-secondary": "#5f1600",
+              "surface-tint": "#ffb59a"
+            },
+            fontFamily: {
+              "headline": ["Sora"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-header {
+            background: rgba(29, 27, 25, 0.7);
+            backdrop-filter: blur(20px);
+        }
+        .molten-glow {
+            box-shadow: 0 0 30px rgba(255, 106, 42, 0.15);
+        }
+        .recessed-input {
+            background-color: #100e0c;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary-container selection:text-on-primary-fixed">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 glass-header">
+<div class="flex justify-between items-center w-full px-8 py-4 max-w-screen-2xl mx-auto">
+<div class="text-2xl font-headline font-bold text-primary tracking-tighter">Vitreous Hearth</div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="font-headline font-bold tracking-tight text-[#e8e1dd]/60 hover:text-[#e8e1dd] transition-colors duration-300" href="#">Home</a>
+<a class="font-headline font-bold tracking-tight text-[#e8e1dd]/60 hover:text-[#e8e1dd] transition-colors duration-300" href="#">History</a>
+<a class="font-headline font-bold tracking-tight text-[#ff6a2a] border-b-2 border-[#ff6a2a] pb-1 shadow-[0_4px_12px_rgba(255,106,42,0.3)]" href="#">Reports</a>
+<a class="font-headline font-bold tracking-tight text-[#e8e1dd]/60 hover:text-[#e8e1dd] transition-colors duration-300" href="#">Doctor Mode</a>
+</div>
+<div class="flex items-center space-x-6">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:bg-[#2c2927] p-2 rounded-full transition-all">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:bg-[#2c2927] p-2 rounded-full transition-all">account_circle</span>
+</div>
+</div>
+<div class="bg-gradient-to-r from-transparent via-[#ff6a2a]/20 to-transparent h-[1px] w-full"></div>
+</nav>
+<main class="pt-24 pb-32 px-6 max-w-6xl mx-auto">
+<!-- Progress Header -->
+<header class="mb-12">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h1 class="text-4xl md:text-5xl font-headline font-bold tracking-tight text-on-surface mb-2">Risk Signals</h1>
+<p class="text-on-surface-variant max-w-xl text-lg">Identify underlying patterns through habits, lineage, and clinical history.</p>
+</div>
+<div class="w-full md:w-64 space-y-2">
+<div class="flex justify-between text-label-md font-medium text-primary">
+<span>Analysis Depth</span>
+<span>75%</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-3/4 molten-glow"></div>
+</div>
+</div>
+</div>
+</header>
+<!-- Bento Grid Form Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Section: Habits (Large Card) -->
+<section class="md:col-span-8 bg-surface-container-low rounded-2xl p-8 border border-outline-variant/20 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-tertiary to-transparent opacity-30"></div>
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-tertiary">style</span>
+<h2 class="text-xl font-headline font-bold">Habits &amp; Lifestyle</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+<div class="space-y-4">
+<label class="block text-sm font-medium text-outline">Smoking Status</label>
+<div class="grid grid-cols-2 gap-2">
+<button class="py-3 px-4 rounded-xl border border-outline-variant/30 text-sm font-medium hover:bg-surface-container-highest transition-all">Never</button>
+<button class="py-3 px-4 rounded-xl border border-primary-container/50 bg-primary-container/10 text-primary text-sm font-medium">Former</button>
+<button class="py-3 px-4 rounded-xl border border-outline-variant/30 text-sm font-medium hover:bg-surface-container-highest transition-all">Occasional</button>
+<button class="py-3 px-4 rounded-xl border border-outline-variant/30 text-sm font-medium hover:bg-surface-container-highest transition-all">Current</button>
+</div>
+</div>
+<div class="space-y-4">
+<label class="block text-sm font-medium text-outline">Alcohol Intake</label>
+<select class="w-full recessed-input border-none rounded-xl text-on-surface focus:ring-2 focus:ring-primary-container py-3">
+<option>Social (1-2 drinks/week)</option>
+<option>Moderate (3-7 drinks/week)</option>
+<option>High (&gt;7 drinks/week)</option>
+<option>None</option>
+</select>
+</div>
+<!-- Expandable Follow-up -->
+<div class="sm:col-span-2 bg-surface-container p-6 rounded-xl border-l-4 border-tertiary-container/40">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-tertiary-container">info</span>
+<div>
+<p class="text-sm font-medium mb-3">Since you selected "Former Smoker", when was your last usage?</p>
+<div class="flex flex-wrap gap-3">
+<button class="px-4 py-2 rounded-full bg-surface-container-highest text-xs border border-outline-variant/20">Under 1 Year</button>
+<button class="px-4 py-2 rounded-full bg-surface-container-highest text-xs border border-outline-variant/20">1-5 Years</button>
+<button class="px-4 py-2 rounded-full bg-surface-container-highest text-xs border border-outline-variant/20">Over 5 Years</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Family History (Small Side Card) -->
+<section class="md:col-span-4 bg-surface-container-low rounded-2xl p-8 border border-outline-variant/20">
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-secondary">family_history</span>
+<h2 class="text-xl font-headline font-bold">Lineage</h2>
+</div>
+<div class="space-y-6">
+<p class="text-xs text-outline uppercase tracking-widest font-semibold">Select relevant history</p>
+<div class="space-y-3">
+<label class="flex items-center gap-4 p-4 rounded-xl bg-surface-container-lowest border border-outline-variant/10 cursor-pointer hover:bg-surface-container transition-all">
+<input class="rounded text-primary-container bg-surface-container-highest border-none focus:ring-offset-background" type="checkbox"/>
+<span class="text-sm font-medium">Cardiovascular</span>
+</label>
+<label class="flex items-center gap-4 p-4 rounded-xl bg-surface-container-lowest border border-outline-variant/10 cursor-pointer hover:bg-surface-container transition-all">
+<input checked="" class="rounded text-primary-container bg-surface-container-highest border-none focus:ring-offset-background" type="checkbox"/>
+<span class="text-sm font-medium">Type 2 Diabetes</span>
+</label>
+<label class="flex items-center gap-4 p-4 rounded-xl bg-surface-container-lowest border border-outline-variant/10 cursor-pointer hover:bg-surface-container transition-all">
+<input class="rounded text-primary-container bg-surface-container-highest border-none focus:ring-offset-background" type="checkbox"/>
+<span class="text-sm font-medium">Respiratory</span>
+</label>
+</div>
+</div>
+</section>
+<!-- Section: Symptoms (Critical Warning Tone) -->
+<section class="md:col-span-5 bg-surface-container-low rounded-2xl p-8 border border-outline-variant/20 relative group">
+<div class="absolute inset-0 bg-gradient-to-tr from-secondary-container/5 to-transparent pointer-events-none"></div>
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-secondary-container">warning</span>
+<h2 class="text-xl font-headline font-bold">Active Symptoms</h2>
+</div>
+<div class="space-y-4">
+<div class="p-4 rounded-xl bg-secondary-container/10 border border-secondary-container/30 flex justify-between items-center">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
+<span class="text-sm font-medium text-on-secondary-container">Unexplained Fatigue</span>
+</div>
+<span class="material-symbols-outlined text-on-secondary-container/40 text-sm">close</span>
+</div>
+<div class="p-4 rounded-xl bg-secondary-container/20 border border-secondary-container/50 flex justify-between items-center molten-glow">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="text-sm font-bold text-on-secondary-container">Persistent Chest Tightness</span>
+</div>
+<span class="material-symbols-outlined text-on-secondary-container/40 text-sm">close</span>
+</div>
+<button class="w-full py-4 rounded-xl border-2 border-dashed border-outline-variant/30 text-outline text-sm font-medium hover:border-primary-container/40 hover:text-primary transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-base">add_circle</span>
+                        Add symptom
+                    </button>
+</div>
+</section>
+<!-- Section: Medical History -->
+<section class="md:col-span-7 bg-surface-container-low rounded-2xl p-8 border border-outline-variant/20">
+<div class="flex items-center justify-between mb-8">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">clinical_notes</span>
+<h2 class="text-xl font-headline font-bold">Clinical Conditions</h2>
+</div>
+<span class="text-xs font-bold text-outline py-1 px-3 bg-surface-container rounded-full">3 DETECTED</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="recessed-input p-5 rounded-2xl border border-outline-variant/10">
+<div class="flex items-center justify-between mb-4">
+<span class="text-xs font-bold text-primary-container tracking-tighter">DIAGNOSED</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h3 class="text-base font-headline font-semibold mb-1">Hypertension</h3>
+<p class="text-xs text-outline leading-relaxed">Recorded since Oct 2021. Managed via medication.</p>
+</div>
+<div class="recessed-input p-5 rounded-2xl border border-outline-variant/10">
+<div class="flex items-center justify-between mb-4">
+<span class="text-xs font-bold text-tertiary-fixed-dim tracking-tighter">MONITORING</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">pending</span>
+</div>
+<h3 class="text-base font-headline font-semibold mb-1">High Cholesterol</h3>
+<p class="text-xs text-outline leading-relaxed">Elevated LDL levels in recent lab report.</p>
+</div>
+<div class="sm:col-span-2 group">
+<div class="p-5 rounded-2xl bg-surface-container-highest/50 border border-outline-variant/20 hover:border-primary-container/30 transition-all flex items-center gap-6 cursor-pointer">
+<div class="w-12 h-12 rounded-xl bg-surface-container-lowest flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">upload_file</span>
+</div>
+<div>
+<h4 class="text-sm font-bold">Import Medical Records</h4>
+<p class="text-xs text-outline">Sync with Apple Health or Hospital Portal</p>
+</div>
+<span class="material-symbols-outlined ml-auto text-outline group-hover:text-primary transition-transform group-hover:translate-x-1">arrow_forward</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer Actions -->
+<div class="mt-12 flex flex-col md:flex-row items-center justify-between gap-6 p-8 bg-surface-container-high/40 rounded-3xl border border-outline-variant/10 backdrop-blur-md">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Vitreous AI is analyzing...</p>
+<p class="text-xs text-outline">Risk score recalculates as you type.</p>
+</div>
+</div>
+<div class="flex items-center gap-4 w-full md:w-auto">
+<button class="flex-1 md:flex-none px-8 py-3 rounded-xl border border-outline/30 text-sm font-bold hover:bg-surface-container-highest transition-all">Save Progress</button>
+<button class="flex-1 md:flex-none px-8 py-3 rounded-xl bg-primary-container text-on-primary-fixed text-sm font-bold shadow-[0_10px_30px_rgba(255,106,42,0.3)] hover:scale-[1.02] active:scale-[0.98] transition-all">Generate Analysis</button>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Mobile) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-6 pb-6 pt-3 md:hidden glass-header rounded-t-[2rem] shadow-[0_-10px_40px_rgba(0,0,0,0.5)] z-50">
+<div class="flex flex-col items-center justify-center text-[#a98a7f] p-3">
+<span class="material-symbols-outlined">home_health</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-widest mt-1">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#a98a7f] p-3">
+<span class="material-symbols-outlined">history</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-widest mt-1">History</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-[#ff6a2a]/10 text-[#ffb59a] rounded-2xl p-3 shadow-[inset_0_0_15px_rgba(255,106,42,0.1)]">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-widest mt-1">Reports</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#a98a7f] p-3">
+<span class="material-symbols-outlined">medical_services</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-widest mt-1">Doctor</span>
+</div>
+</nav>
+</body></html>

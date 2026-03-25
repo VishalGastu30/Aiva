@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Body Snapshot | Vitreous Hearth</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#ffb68d",
+              "primary-container": "#ff6a2a",
+              "on-tertiary": "#532200",
+              "tertiary-container": "#e97b32",
+              "primary": "#ffb59a",
+              "outline": "#a98a7f",
+              "tertiary-fixed": "#ffdbc9",
+              "surface-container": "#221f1d",
+              "on-tertiary-container": "#542300",
+              "primary-fixed": "#ffdbcf",
+              "surface-variant": "#373432",
+              "on-primary-fixed": "#380d00",
+              "secondary-fixed": "#ffdbd1",
+              "surface": "#151311",
+              "on-background": "#e8e1dd",
+              "background": "#151311",
+              "error": "#ffb4ab",
+              "surface-container-high": "#2c2927",
+              "on-primary-container": "#5c1b00",
+              "on-primary-fixed-variant": "#802a00",
+              "on-secondary-fixed-variant": "#862300",
+              "inverse-on-surface": "#33302d",
+              "secondary-container": "#a22d02",
+              "surface-dim": "#151311",
+              "surface-container-lowest": "#100e0c",
+              "surface-container-low": "#1d1b19",
+              "on-secondary-fixed": "#3a0a00",
+              "error-container": "#93000a",
+              "secondary": "#ffb59f",
+              "secondary-fixed-dim": "#ffb59f",
+              "on-error-container": "#ffdad6",
+              "tertiary": "#ffb68d",
+              "outline-variant": "#5a4138",
+              "on-surface-variant": "#e2bfb3",
+              "on-tertiary-fixed-variant": "#763300",
+              "on-secondary-container": "#ffbeac",
+              "inverse-primary": "#a83900",
+              "primary-fixed-dim": "#ffb59a",
+              "surface-container-highest": "#373432",
+              "inverse-surface": "#e8e1dd",
+              "on-error": "#690005",
+              "surface-bright": "#3c3936",
+              "on-primary": "#5b1b00",
+              "on-surface": "#e8e1dd",
+              "on-tertiary-fixed": "#331200",
+              "on-secondary": "#5f1600",
+              "surface-tint": "#ffb59a"
+            },
+            fontFamily: {
+              "headline": ["Sora", "sans-serif"],
+              "body": ["Inter", "sans-serif"],
+              "label": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #12100E; }
+        .glass-header { background: rgba(29, 27, 25, 0.7); backdrop-filter: blur(20px); }
+        .custom-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background: #ff6a2a;
+            cursor: pointer;
+            border-radius: 50%;
+            border: 4px solid #1d1b19;
+            box-shadow: 0 0 15px rgba(255, 106, 42, 0.4);
+        }
+        .custom-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 4px;
+            background: #2c2927;
+            border-radius: 2px;
+            outline: none;
+        }
+    </style>
+</head>
+<body class="font-body text-on-background selection:bg-primary-container/30">
+<!-- Top Navigation Shell -->
+<nav class="fixed top-0 w-full z-50 glass-header shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
+<div class="flex justify-between items-center w-full px-8 py-4 max-w-screen-2xl mx-auto">
+<div class="text-2xl font-['Sora'] font-bold text-[#ffb59a] tracking-tighter">Vitreous Hearth</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-['Sora'] font-bold tracking-tight text-[#ff6a2a] border-b-2 border-[#ff6a2a] pb-1 shadow-[0_4px_12px_rgba(255,106,42,0.3)]" href="#">Home</a>
+<a class="font-['Sora'] font-bold tracking-tight text-[#e8e1dd]/60 hover:text-[#e8e1dd] transition-colors duration-300" href="#">History</a>
+<a class="font-['Sora'] font-bold tracking-tight text-[#e8e1dd]/60 hover:text-[#e8e1dd] transition-colors duration-300" href="#">Reports</a>
+<a class="font-['Sora'] font-bold tracking-tight text-[#e8e1dd]/60 hover:text-[#e8e1dd] transition-colors duration-300" href="#">Doctor Mode</a>
+</div>
+<div class="flex items-center gap-4 text-[#ffb59a]">
+<button class="p-2 hover:bg-[#2c2927] rounded-full transition-all duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 hover:bg-[#2c2927] rounded-full transition-all duration-200">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</div>
+<div class="bg-gradient-to-r from-transparent via-[#ff6a2a]/40 to-transparent h-[1px] w-full"></div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-32 px-6 md:px-12 max-w-screen-2xl mx-auto min-h-screen">
+<!-- Progress Bar -->
+<div class="w-full h-1 bg-surface-container mb-12 rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-3/4 shadow-[0_0_15px_rgba(255,106,42,0.5)]"></div>
+</div>
+<header class="mb-12">
+<h1 class="font-headline text-4xl md:text-5xl font-bold tracking-tighter text-on-background mb-2">Body Snapshot</h1>
+<p class="text-outline text-lg font-medium">Precision metrics for your vital equilibrium.</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Input Grid (Left Panel) -->
+<div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Sex Segmented Input -->
+<div class="bg-surface-container-low p-8 rounded-xl md:col-span-2">
+<label class="block text-outline text-xs font-bold uppercase tracking-widest mb-6">Biological Identity</label>
+<div class="flex p-1 bg-surface-container-lowest rounded-xl gap-1">
+<button class="flex-1 py-4 text-sm font-bold rounded-lg bg-surface-container-high text-primary-container shadow-sm">MALE</button>
+<button class="flex-1 py-4 text-sm font-bold rounded-lg text-outline hover:text-on-surface transition-all">FEMALE</button>
+<button class="flex-1 py-4 text-sm font-bold rounded-lg text-outline hover:text-on-surface transition-all">OTHER</button>
+</div>
+</div>
+<!-- Height Slider -->
+<div class="bg-surface-container-low p-8 rounded-xl">
+<div class="flex justify-between items-end mb-8">
+<div>
+<label class="block text-outline text-xs font-bold uppercase tracking-widest mb-1">Height</label>
+<span class="font-headline text-3xl font-bold text-on-surface">182</span>
+<span class="text-outline font-medium ml-1">cm</span>
+</div>
+<span class="material-symbols-outlined text-primary-container/40">straighten</span>
+</div>
+<input class="custom-slider" max="220" min="120" type="range" value="182"/>
+</div>
+<!-- Weight Slider -->
+<div class="bg-surface-container-low p-8 rounded-xl">
+<div class="flex justify-between items-end mb-8">
+<div>
+<label class="block text-outline text-xs font-bold uppercase tracking-widest mb-1">Weight</label>
+<span class="font-headline text-3xl font-bold text-on-surface">78.4</span>
+<span class="text-outline font-medium ml-1">kg</span>
+</div>
+<span class="material-symbols-outlined text-primary-container/40">weight</span>
+</div>
+<input class="custom-slider" max="150" min="40" type="range" value="78"/>
+</div>
+<!-- Age Slider -->
+<div class="bg-surface-container-low p-8 rounded-xl">
+<div class="flex justify-between items-end mb-8">
+<div>
+<label class="block text-outline text-xs font-bold uppercase tracking-widest mb-1">Age</label>
+<span class="font-headline text-3xl font-bold text-on-surface">32</span>
+<span class="text-outline font-medium ml-1">yrs</span>
+</div>
+<span class="material-symbols-outlined text-primary-container/40">calendar_today</span>
+</div>
+<input class="custom-slider" max="100" min="18" type="range" value="32"/>
+</div>
+<!-- Waist Slider -->
+<div class="bg-surface-container-low p-8 rounded-xl">
+<div class="flex justify-between items-end mb-8">
+<div>
+<label class="block text-outline text-xs font-bold uppercase tracking-widest mb-1">Waist Circ.</label>
+<span class="font-headline text-3xl font-bold text-on-surface">88</span>
+<span class="text-outline font-medium ml-1">cm</span>
+</div>
+<span class="material-symbols-outlined text-primary-container/40">settings_accessibility</span>
+</div>
+<input class="custom-slider" max="140" min="60" type="range" value="88"/>
+</div>
+<!-- Resting HR -->
+<div class="bg-surface-container-low p-8 rounded-xl md:col-span-2">
+<div class="flex justify-between items-center mb-6">
+<label class="block text-outline text-xs font-bold uppercase tracking-widest">Resting Heart Rate</label>
+<div class="flex items-center gap-2 text-[#ff6a2a]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="font-headline font-bold">62 BPM</span>
+</div>
+</div>
+<div class="grid grid-cols-10 gap-2">
+<!-- Simulated active pulsing grid -->
+<div class="h-12 bg-surface-container-high rounded-lg flex items-center justify-center text-outline-variant font-bold text-xs">40</div>
+<div class="h-12 bg-surface-container-high rounded-lg flex items-center justify-center text-outline-variant font-bold text-xs">50</div>
+<div class="h-12 bg-primary-container rounded-lg flex items-center justify-center text-on-primary-fixed font-bold text-xs shadow-[0_0_20px_rgba(255,106,42,0.4)]">60</div>
+<div class="h-12 bg-surface-container-high rounded-lg flex items-center justify-center text-outline-variant font-bold text-xs">70</div>
+<div class="h-12 bg-surface-container-high rounded-lg flex items-center justify-center text-outline-variant font-bold text-xs">80</div>
+<div class="h-12 bg-surface-container-high rounded-lg flex items-center justify-center text-outline-variant font-bold text-xs">90</div>
+<div class="h-12 bg-surface-container-high rounded-lg flex items-center justify-center text-outline-variant font-bold text-xs">100</div>
+<div class="h-12 bg-surface-container-high rounded-lg flex items-center justify-center text-outline-variant font-bold text-xs">110</div>
+<div class="h-12 bg-surface-container-high rounded-lg flex items-center justify-center text-outline-variant font-bold text-xs">120+</div>
+<div class="h-12 bg-surface-container-high rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-outline-variant">edit</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Analysis Sidebar (Right Panel) -->
+<aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+<!-- Live BMI Card -->
+<div class="bg-surface-container p-8 rounded-2xl relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-32 h-32 bg-primary-container/10 rounded-full blur-3xl group-hover:bg-primary-container/20 transition-all"></div>
+<h3 class="text-outline text-xs font-bold uppercase tracking-widest mb-10">Calculated Index</h3>
+<div class="flex items-baseline gap-2 mb-2">
+<span class="font-headline text-7xl font-bold tracking-tighter text-primary-container">23.7</span>
+<span class="font-headline text-2xl font-bold text-on-surface">BMI</span>
+</div>
+<div class="flex items-center gap-2 mb-8">
+<span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+<p class="text-emerald-400 font-bold tracking-tight">OPTIMAL RANGE</p>
+</div>
+<div class="space-y-4 pt-6 border-t border-outline-variant/20">
+<div class="flex justify-between items-center">
+<span class="text-outline text-sm">Target Weight</span>
+<span class="font-bold text-on-surface">76.0 kg</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-outline text-sm">Status Accuracy</span>
+<span class="font-bold text-on-surface">High (98%)</span>
+</div>
+</div>
+</div>
+<!-- Status Insights Card -->
+<div class="bg-[#211D19] p-8 rounded-2xl border border-outline-variant/10">
+<h3 class="text-outline text-xs font-bold uppercase tracking-widest mb-6">Current Status Analysis</h3>
+<div class="mb-8">
+<label class="block text-outline-variant text-[10px] font-bold uppercase mb-2">Health Risk Band</label>
+<div class="flex items-center gap-3">
+<div class="flex-1 h-2 bg-surface-container-high rounded-full overflow-hidden flex">
+<div class="w-1/4 h-full bg-emerald-500"></div>
+<div class="w-1/4 h-full bg-primary-container/30 border-r-2 border-primary-container shadow-[0_0_10px_rgba(255,106,42,0.5)]"></div>
+<div class="w-1/4 h-full bg-transparent"></div>
+<div class="w-1/4 h-full bg-transparent"></div>
+</div>
+<span class="text-sm font-bold text-primary">LOW</span>
+</div>
+</div>
+<div class="p-4 bg-surface-container-lowest rounded-xl mb-6">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-primary-container text-xl">auto_awesome</span>
+<div>
+<p class="text-sm text-on-surface font-medium leading-relaxed">
+                                    "Your metrics suggest a highly efficient metabolic baseline. Current BMI and Waist-to-Height ratio are within the elite athlete corridor."
+                                </p>
+</div>
+</div>
+</div>
+<button class="w-full bg-primary-container text-on-primary-fixed font-headline font-bold py-4 rounded-xl shadow-[0_10px_30px_rgba(255,106,42,0.3)] hover:scale-[1.02] active:scale-[0.98] transition-all">
+                        GENERATE FULL REPORT
+                    </button>
+</div>
+<!-- Footer Context -->
+<div class="px-4 py-2">
+<div class="flex items-center gap-3 text-outline/40">
+<span class="material-symbols-outlined text-sm">verified_user</span>
+<span class="text-[10px] font-bold uppercase tracking-widest leading-none">Encrypted Clinical Processing Active</span>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Bottom Navigation (Mobile) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-6 pb-6 pt-3 md:hidden bg-[#1d1b19]/80 backdrop-blur-2xl z-50 rounded-t-[2rem] shadow-[0_-10px_40px_rgba(0,0,0,0.5)] border-t border-[#5a4138]/20">
+<div class="flex flex-col items-center justify-center text-[#a98a7f] p-3">
+<span class="material-symbols-outlined">home_health</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-widest mt-1">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-[#ff6a2a]/10 text-[#ffb59a] rounded-2xl p-3 shadow-[inset_0_0_15px_rgba(255,106,42,0.1)]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-widest mt-1">Snapshot</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#a98a7f] p-3">
+<span class="material-symbols-outlined">history</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-widest mt-1">History</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#a98a7f] p-3">
+<span class="material-symbols-outlined">medical_services</span>
+<span class="font-['Inter'] text-[10px] font-medium uppercase tracking-widest mt-1">Doctor</span>
+</div>
+</nav>
+<!-- FAB Suppression Rule followed: No FAB on Snapshot Screen -->
+</body></html>

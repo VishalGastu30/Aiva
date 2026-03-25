@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#ffb68d",
+              "primary-container": "#ff6a2a",
+              "on-tertiary": "#532200",
+              "tertiary-container": "#e97b32",
+              "primary": "#ffb59a",
+              "outline": "#a98a7f",
+              "tertiary-fixed": "#ffdbc9",
+              "surface-container": "#221f1d",
+              "on-tertiary-container": "#542300",
+              "primary-fixed": "#ffdbcf",
+              "surface-variant": "#373432",
+              "on-primary-fixed": "#380d00",
+              "secondary-fixed": "#ffdbd1",
+              "surface": "#151311",
+              "on-background": "#e8e1dd",
+              "background": "#151311",
+              "error": "#ffb4ab",
+              "surface-container-high": "#2c2927",
+              "on-primary-container": "#5c1b00",
+              "on-primary-fixed-variant": "#802a00",
+              "on-secondary-fixed-variant": "#862300",
+              "inverse-on-surface": "#33302d",
+              "secondary-container": "#a22d02",
+              "surface-dim": "#151311",
+              "surface-container-lowest": "#100e0c",
+              "surface-container-low": "#1d1b19",
+              "on-secondary-fixed": "#3a0a00",
+              "error-container": "#93000a",
+              "secondary": "#ffb59f",
+              "secondary-fixed-dim": "#ffb59f",
+              "on-error-container": "#ffdad6",
+              "tertiary": "#ffb68d",
+              "outline-variant": "#5a4138",
+              "on-surface-variant": "#e2bfb3",
+              "on-tertiary-fixed-variant": "#763300",
+              "on-secondary-container": "#ffbeac",
+              "inverse-primary": "#a83900",
+              "primary-fixed-dim": "#ffb59a",
+              "surface-container-highest": "#373432",
+              "inverse-surface": "#e8e1dd",
+              "on-error": "#690005",
+              "surface-bright": "#3c3936",
+              "on-primary": "#5b1b00",
+              "on-surface": "#e8e1dd",
+              "on-tertiary-fixed": "#331200",
+              "on-secondary": "#5f1600",
+              "surface-tint": "#ffb59a"
+            },
+            fontFamily: {
+              "headline": ["Sora"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(29, 27, 25, 0.7);
+            backdrop-filter: blur(20px);
+        }
+        .mission-card:hover {
+            box-shadow: 0 0 30px rgba(255, 106, 42, 0.15);
+        }
+        .molten-gradient {
+            background: linear-gradient(135deg, #ff6a2a 0%, #a22d02 100%);
+        }
+    </style>
+</head>
+<body class="bg-[#12100E] text-on-surface font-body min-h-screen selection:bg-primary/30">
+<!-- Progress Indicator -->
+<nav class="fixed top-0 w-full z-50 px-8 py-10">
+<div class="max-w-screen-xl mx-auto flex flex-col items-center gap-6">
+<div class="w-full max-w-md h-[2px] bg-outline-variant/20 rounded-full overflow-hidden">
+<div class="w-1/4 h-full molten-gradient shadow-[0_0_10px_#ff6a2a]"></div>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-headline text-xs font-bold tracking-[0.2em] text-primary uppercase">Step 01</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-label text-xs font-medium text-outline/60 uppercase tracking-widest">Purpose Selection</span>
+</div>
+</div>
+</nav>
+<main class="relative pt-40 pb-20 px-6 overflow-hidden">
+<!-- Background Ambient Glows -->
+<div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-primary-container/5 blur-[120px] rounded-full pointer-events-none"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-secondary-container/5 blur-[120px] rounded-full pointer-events-none"></div>
+<section class="max-w-screen-xl mx-auto relative z-10">
+<!-- Header Section -->
+<div class="text-center mb-20 space-y-4">
+<h1 class="font-headline text-5xl md:text-7xl font-bold tracking-tighter text-on-surface">
+                    Define your <span class="text-primary italic">mission.</span>
+</h1>
+<p class="font-body text-lg text-outline max-w-xl mx-auto leading-relaxed opacity-80">
+                    Your health journey is unique. Select the primary objective that will anchor your Vitreous Hearth experience.
+                </p>
+</div>
+<!-- Goal Selection Grid (Asymmetric Bento-ish Style) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 px-4">
+<!-- Card 1: Check My Risks -->
+<button class="mission-card group relative flex flex-col justify-between p-8 min-h-[400px] bg-[#211D19] rounded-[2rem] text-left transition-all duration-500 hover:-translate-y-2 border border-outline-variant/10">
+<div class="space-y-6">
+<div class="w-14 h-14 rounded-2xl bg-surface-container-high flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined !text-3xl" data-icon="clinical_notes">clinical_notes</span>
+</div>
+<div class="space-y-3">
+<h3 class="font-headline text-2xl font-bold leading-tight group-hover:text-primary transition-colors">Check my risks</h3>
+<p class="font-body text-sm text-outline/70 leading-relaxed">Proactive assessment using advanced biometric profiling to identify potential health vulnerabilities early.</p>
+</div>
+</div>
+<div class="pt-6 flex items-center justify-between">
+<span class="text-[10px] font-bold tracking-widest uppercase text-outline/40 group-hover:text-primary/60 transition-colors">Select Goal</span>
+<div class="w-8 h-8 rounded-full border border-outline-variant/30 flex items-center justify-center group-hover:bg-primary-container group-hover:border-transparent transition-all">
+<span class="material-symbols-outlined !text-sm group-hover:text-on-primary-fixed" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<!-- Hover Glow Layer -->
+<div class="absolute inset-0 rounded-[2rem] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none border-2 border-primary/20 shadow-[inset_0_0_20px_rgba(255,106,42,0.05)]"></div>
+</button>
+<!-- Card 2: Understand Symptoms -->
+<button class="mission-card group relative flex flex-col justify-between p-8 min-h-[400px] bg-[#211D19] rounded-[2rem] text-left transition-all duration-500 hover:-translate-y-2 border border-outline-variant/10 md:mt-12">
+<div class="space-y-6">
+<div class="w-14 h-14 rounded-2xl bg-surface-container-high flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined !text-3xl" data-icon="query_stats">query_stats</span>
+</div>
+<div class="space-y-3">
+<h3 class="font-headline text-2xl font-bold leading-tight group-hover:text-primary transition-colors">Understand symptoms</h3>
+<p class="font-body text-sm text-outline/70 leading-relaxed">Decode physiological signals into actionable insights using our proprietary AI analysis engine.</p>
+</div>
+</div>
+<div class="pt-6 flex items-center justify-between">
+<span class="text-[10px] font-bold tracking-widest uppercase text-outline/40 group-hover:text-primary/60 transition-colors">Select Goal</span>
+<div class="w-8 h-8 rounded-full border border-outline-variant/30 flex items-center justify-center group-hover:bg-primary-container group-hover:border-transparent transition-all">
+<span class="material-symbols-outlined !text-sm group-hover:text-on-primary-fixed" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<div class="absolute inset-0 rounded-[2rem] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none border-2 border-primary/20 shadow-[inset_0_0_20px_rgba(255,106,42,0.05)]"></div>
+</button>
+<!-- Card 3: Track My Health -->
+<button class="mission-card group relative flex flex-col justify-between p-8 min-h-[400px] bg-[#211D19] rounded-[2rem] text-left transition-all duration-500 hover:-translate-y-2 border border-outline-variant/10">
+<div class="space-y-6">
+<div class="w-14 h-14 rounded-2xl bg-surface-container-high flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined !text-3xl" data-icon="monitor_heart">monitor_heart</span>
+</div>
+<div class="space-y-3">
+<h3 class="font-headline text-2xl font-bold leading-tight group-hover:text-primary transition-colors">Track my health</h3>
+<p class="font-body text-sm text-outline/70 leading-relaxed">Continuous longitudinal observation of vital markers to maintain a high-resolution map of your wellbeing.</p>
+</div>
+</div>
+<div class="pt-6 flex items-center justify-between">
+<span class="text-[10px] font-bold tracking-widest uppercase text-outline/40 group-hover:text-primary/60 transition-colors">Select Goal</span>
+<div class="w-8 h-8 rounded-full border border-outline-variant/30 flex items-center justify-center group-hover:bg-primary-container group-hover:border-transparent transition-all">
+<span class="material-symbols-outlined !text-sm group-hover:text-on-primary-fixed" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<div class="absolute inset-0 rounded-[2rem] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none border-2 border-primary/20 shadow-[inset_0_0_20px_rgba(255,106,42,0.05)]"></div>
+</button>
+<!-- Card 4: Improve My Habits -->
+<button class="mission-card group relative flex flex-col justify-between p-8 min-h-[400px] bg-[#211D19] rounded-[2rem] text-left transition-all duration-500 hover:-translate-y-2 border border-outline-variant/10 md:mt-12">
+<div class="space-y-6">
+<div class="w-14 h-14 rounded-2xl bg-surface-container-high flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined !text-3xl" data-icon="bolt">bolt</span>
+</div>
+<div class="space-y-3">
+<h3 class="font-headline text-2xl font-bold leading-tight group-hover:text-primary transition-colors">Improve my habits</h3>
+<p class="font-body text-sm text-outline/70 leading-relaxed">Optimizing daily routines through behavioral science and precision lifestyle interventions.</p>
+</div>
+</div>
+<div class="pt-6 flex items-center justify-between">
+<span class="text-[10px] font-bold tracking-widest uppercase text-outline/40 group-hover:text-primary/60 transition-colors">Select Goal</span>
+<div class="w-8 h-8 rounded-full border border-outline-variant/30 flex items-center justify-center group-hover:bg-primary-container group-hover:border-transparent transition-all">
+<span class="material-symbols-outlined !text-sm group-hover:text-on-primary-fixed" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<div class="absolute inset-0 rounded-[2rem] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none border-2 border-primary/20 shadow-[inset_0_0_20px_rgba(255,106,42,0.05)]"></div>
+</button>
+</div>
+<!-- Footer Action -->
+<div class="mt-24 flex flex-col items-center gap-8">
+<button class="px-12 py-5 rounded-full molten-gradient text-on-primary-fixed font-headline font-bold text-lg shadow-[0_15px_30px_rgba(255,106,42,0.3)] hover:shadow-[0_20px_40px_rgba(255,106,42,0.4)] transition-all active:scale-95 group">
+<span class="flex items-center gap-3">
+                        Continue to Profile
+                        <span class="material-symbols-outlined transition-transform group-hover:translate-x-1" data-icon="arrow_right_alt">arrow_right_alt</span>
+</span>
+</button>
+<p class="text-[11px] font-label text-outline/40 uppercase tracking-[0.3em]">
+                    You can adjust these goals at any time in settings
+                </p>
+</div>
+</section>
+<!-- Decorative Background Element -->
+<div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-4xl opacity-10 pointer-events-none">
+<img alt="" class="w-full h-auto" data-alt="abstract organic flowing shapes resembling liquid amber and molten lava with soft glowing edges on a dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC893xWUdj6SAbb5OjDFjbNEh9c3GV3d6UdA1Z-xxOiEPuA52e3ODPg2yd2_gJeKCvcymAsghve9wKj0rMnoKVPQ0BIumkXrVjhfSMqCf71eQX--ginTRWwpIzSQE4JidQk2Z1gXx3JD-nFY6d7QFfb2VST5emLWbXx_XmJINQgY0GhF9woFtkVLmWJsPtJsa31x9-WPZ91ouQPh8fjxNXAN_5Q3R06qMS55_VXCCjuxPoZ3HC0mCeHvZXDrQeKS931T2aOOPVMO6FB"/>
+</div>
+</main>
+<!-- Bottom Navigation Shell (Suppressed as per rules for Transactional/Onboarding) -->
+<!-- Exclusion logic applied: No BottomNavBar on onboarding screens -->
+</body></html>

@@ -14,6 +14,25 @@ export async function POST(request: NextRequest) {
     const risks = Object.values(results).map(r => r.riskPercent || 0);
     const overallScore = risks.length > 0 ? Math.round(risks.reduce((a, b) => a + b, 0) / risks.length) : 0;
 
+    console.log('Final Analysis Data:', {
+      userId: session?.userId || null,
+      overallScore,
+      userData: {
+        bmi: userData?.bmi,
+        age: userData?.age,
+        sleep: userData?.sleep,
+        water: userData?.water,
+        exercise: userData?.exercise,
+        stress: userData?.stress,
+        screentime: userData?.screentime,
+        meals: userData?.meals,
+        lateeating: userData?.lateeating,
+        smoking: userData?.smoking,
+        alcohol: userData?.alcohol,
+        meds: userData?.meds,
+      }
+    });
+
     // Persist to database
     const analysisRun = await prisma.analysisRun.create({
       data: {
@@ -22,31 +41,31 @@ export async function POST(request: NextRequest) {
         status: 'COMPLETED',
         bodyMetrics: {
           create: {
-            height: body.height || 0,
-            weight: body.weight || 0,
-            bmi: userData.bmi,
-            age: userData.age,
+            height: Number(body.height) || 0,
+            weight: Number(body.weight) || 0,
+            bmi: Number(userData.bmi) || 0,
+            age: Number(userData.age) || 0,
             sex: body.sex || 'Unknown',
-            restingHr: body.restingHr || null,
+            restingHr: body.restingHr ? Number(body.restingHr) : null,
           }
         },
         lifestyleMetrics: {
           create: {
-            sleep: userData.sleep,
-            water: userData.water,
-            exercise: userData.exercise,
-            stress: userData.stress,
-            screentime: userData.screentime,
+            sleep: Number(userData.sleep) || 0,
+            water: userData.water || 'Unknown',
+            exercise: userData.exercise || 'Unknown',
+            stress: Number(userData.stress) || 0,
+            screentime: Number(userData.screentime) || 0,
             dietType: body.dietType || 'Mixed',
-            meals: userData.meals,
-            lateeating: userData.lateeating,
+            meals: userData.meals || 'Unknown',
+            lateeating: userData.lateeating || 'Never',
           }
         },
         riskSignals: {
           create: {
-            smoking: userData.smoking,
-            alcohol: userData.alcohol,
-            meds: userData.meds,
+            smoking: userData.smoking || 'Never',
+            alcohol: userData.alcohol || 'None',
+            meds: userData.meds || 'No',
             familyHistory: userData.familyHistory || [],
             currentConds: userData.currentConditions || [],
           }

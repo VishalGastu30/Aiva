@@ -55,7 +55,7 @@ function BreakdownContent() {
           </span>
           <h1 className="text-4xl font-heading font-bold">{diseaseName}: Why This Score?</h1>
           <p className="text-muted-foreground mt-2 max-w-lg">
-            The Vitreous AI engine identified {disease.matchedRules.length} contributing factor{disease.matchedRules.length !== 1 ? 's' : ''} from your actual profile.
+            The Aiva engine identified {disease.matchedRules.length} contributing factor{disease.matchedRules.length !== 1 ? 's' : ''} from your actual profile.
           </p>
         </motion.div>
       </header>

@@ -69,7 +69,7 @@ export default function SignupPage() {
         </div>
         
         <h1 className="font-heading font-bold text-3xl text-[#e8e1dd] text-center mb-2 tracking-tight">Establish Core</h1>
-        <p className="text-[#a98a7f] text-sm text-center mb-8 font-medium">Create your Vitreous identity profile.</p>
+        <p className="text-[#a98a7f] text-sm text-center mb-8 font-medium">Create your Aiva identity profile.</p>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-1 group">
@@ -97,7 +97,7 @@ export default function SignupPage() {
                 onChange={e => setEmail(e.target.value)}
                 required
                 className="w-full bg-[#1d1b19] text-[#e8e1dd] pl-12 pr-4 py-4 rounded-xl border-b-2 border-transparent focus:border-[#ff6a2a] focus:outline-none transition-all placeholder:text-[#5a4138] focus:shadow-[0_4px_15px_rgba(255,106,42,0.15)]"
-                placeholder="identity@vitreous.io"
+                placeholder="identity@aiva.health"
               />
             </div>
           </div>

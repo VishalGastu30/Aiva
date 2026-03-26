@@ -278,7 +278,7 @@ export default function RiskSignalsPage() {
               <BrainCircuit className="text-primary w-6 h-6 animate-pulse" />
             </div>
             <div>
-              <p className="text-sm font-bold text-foreground">Vitreous AI is analyzing...</p>
+              <p className="text-sm font-bold text-foreground">Aiva AI is analyzing...</p>
               <p className="text-xs text-muted-foreground">
                 {localFamilyHistory.length} lineage factors · {localConditions.length} conditions · {localSymptoms.length} symptoms
               </p>

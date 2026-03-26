@@ -6,88 +6,148 @@ datasource db {
   provider = "postgresql"
 }
 
-model User {
-  id        String   @id @default(uuid())
-  email        String   @unique
-  name         String?
-  passwordHash String?
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+// ──────────────────────────────────────────────────────────
+//  USER & SESSION
+// ──────────────────────────────────────────────────────────
 
-  sessions  Session[]
-  analyses  AnalysisRun[]
+model User {
+  id            String   @id @default(uuid())
+  email         String   @unique
+  name          String?
+  passwordHash  String?
+  age           Int?
+  sex           String?
+  preferences   Json?    @default("{}")
+  privacySettings Json?  @default("{}")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  sessions       Session[]
+  analyses       AnalysisRun[]
+  symptomLogs    SymptomLog[]
+  habitPlans     HabitPlan[]
+  trendEntries   TrendEntry[]
+  timelineEvents TimelineEvent[]
+  reportExports  ReportExport[]
+  familyProfiles FamilyProfile[]
+  auditLogs      AuditLog[]
 }
 
 model Session {
-  id        String   @id @default(uuid())
-  userId    String?
-  user      User?    @relation(fields: [userId], references: [id])
-  startedAt DateTime @default(now())
-  endedAt   DateTime?
-  device    String?
-  ipAddress String?
+  id              String    @id @default(uuid())
+  userId          String?
+  user            User?     @relation(fields: [userId], references: [id])
+  startedAt       DateTime  @default(now())
+  endedAt         DateTime?
+  device          String?
+  ipAddress       String?
+  lastVisitedStep String?
+  currentMission  String?
+  status          String    @default("ACTIVE")
 
-  analyses  AnalysisRun[]
+  analyses AnalysisRun[]
+
+  @@index([userId])
 }
 
-model AnalysisRun {
-  id          String   @id @default(uuid())
-  userId      String?
-  user        User?    @relation(fields: [userId], references: [id])
-  sessionId   String?
-  session     Session? @relation(fields: [sessionId], references: [id])
-  
-  overallScore Int
-  status       String   @default("COMPLETED") // COMPLETED, FAILED, PROCESSING
-  
-  createdAt   DateTime @default(now())
+// ──────────────────────────────────────────────────────────
+//  ANALYSIS RUN  (central trunk)
+// ──────────────────────────────────────────────────────────
 
-  // One-to-one relations to input data
+model AnalysisRun {
+  id           String   @id @default(uuid())
+  userId       String?
+  user         User?    @relation(fields: [userId], references: [id])
+  sessionId    String?
+  session      Session? @relation(fields: [sessionId], references: [id])
+
+  missionType  String   @default("risks") // risks | symptoms | track | habits
+  overallScore Int
+  severity     String?  // Low | Moderate | High | Critical
+  confidence   Float?
+  summary      String?
+  status       String   @default("COMPLETED") // COMPLETED | FAILED | PROCESSING
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // One-to-one input snapshots
   bodyMetrics      BodyMetrics?
   lifestyleMetrics LifestyleMetrics?
   riskSignals      RiskSignals?
   optionalData     OptionalHealthData?
 
-  // One-to-many relations to output data
-  diseaseRisks     DiseaseRisk[]
-  recommendations  Recommendation[]
-  doctorSummary    DoctorSummary?
-  simulations      WhatIfSimulation[]
+  // One-to-many outputs
+  diseaseRisks      DiseaseRisk[]
+  recommendations   Recommendation[]
+  doctorSummary     DoctorSummary?
+  simulations       WhatIfSimulation[]
+  symptomLogs       SymptomLog[]
+  modelOutputs      ModelOutput[]
+  trendEntries      TrendEntry[]
+  timelineEvents    TimelineEvent[]
+  reportExports     ReportExport[]
+  habitPlans        HabitPlan[]
+
+  @@index([userId])
+  @@index([createdAt])
+  @@index([missionType])
 }
+
+// ──────────────────────────────────────────────────────────
+//  INPUT SNAPSHOTS
+// ──────────────────────────────────────────────────────────
 
 model BodyMetrics {
   id            String      @id @default(uuid())
   analysisRunId String      @unique
   analysisRun   AnalysisRun @relation(fields: [analysisRunId], references: [id], onDelete: Cascade)
-  
-  height        Float
-  weight        Float
-  bmi           Float
-  age           Int
-  sex           String
-  restingHr     Int?
+
+  height                Float
+  weight                Float
+  bmi                   Float
+  age                   Int
+  sex                   String
+  restingHr             Int?
+  waistCircumference    Float?
+  bloodPressureSystolic  Int?
+  bloodPressureDiastolic Int?
+  glucose               Float?
+  hba1c                 Float?
+  cholesterol           Float?
+  triglycerides         Float?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model LifestyleMetrics {
   id            String      @id @default(uuid())
   analysisRunId String      @unique
   analysisRun   AnalysisRun @relation(fields: [analysisRunId], references: [id], onDelete: Cascade)
-  
-  sleep         Float
-  water         String
-  exercise      String
-  stress        Int
-  screentime    Float
-  dietType      String
-  meals         String
-  lateeating    String
+
+  sleep             Float
+  sleepQuality      String?
+  water             String
+  exercise          String
+  stress            Int
+  screentime        Float
+  sittingHours      Float?
+  dietType          String
+  meals             String
+  lateeating        String
+  junkFoodFrequency String?
+  waterIntake       Float?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model RiskSignals {
   id            String      @id @default(uuid())
   analysisRunId String      @unique
   analysisRun   AnalysisRun @relation(fields: [analysisRunId], references: [id], onDelete: Cascade)
-  
+
   smoking       String
   alcohol       String
   meds          String
@@ -99,63 +159,309 @@ model OptionalHealthData {
   id            String      @id @default(uuid())
   analysisRunId String      @unique
   analysisRun   AnalysisRun @relation(fields: [analysisRunId], references: [id], onDelete: Cascade)
-  
-  hasOther      Boolean
-  otherName     String?
-  treatment     String?
+
+  hasOther  Boolean
+  otherName String?
+  treatment String?
 }
+
+// ──────────────────────────────────────────────────────────
+//  DISEASE RISKS & FACTORS
+// ──────────────────────────────────────────────────────────
 
 model DiseaseRisk {
   id            String      @id @default(uuid())
-  analysisRunId String      
+  analysisRunId String
   analysisRun   AnalysisRun @relation(fields: [analysisRunId], references: [id], onDelete: Cascade)
-  
-  diseaseName   String
-  riskPercent   Float
-  riskLevel     String      // Low, Moderate, High, Critical
-  description   String?
 
-  factors       FactorBreakdown[]
+  diseaseName String
+  riskPercent Float
+  riskLevel   String   // Low | Moderate | High | Critical
+  description String?
+  trend       String?  // improving | worsening | stable | new
+  confidence  Float?
+
+  factors FactorBreakdown[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([analysisRunId])
+  @@index([diseaseName])
 }
 
 model FactorBreakdown {
   id            String      @id @default(uuid())
-  diseaseRiskId String      
+  diseaseRiskId String
   diseaseRisk   DiseaseRisk @relation(fields: [diseaseRiskId], references: [id], onDelete: Cascade)
-  
-  condition     String
-  weight        Float
+
+  condition          String
+  weight             Float
+  factorName         String?
+  factorValue        String?
+  contributionPercent Float?
+  explanation        String?
+
+  createdAt DateTime @default(now())
 }
+
+// ──────────────────────────────────────────────────────────
+//  RECOMMENDATIONS
+// ──────────────────────────────────────────────────────────
 
 model Recommendation {
   id            String      @id @default(uuid())
-  analysisRunId String      
+  analysisRunId String
   analysisRun   AnalysisRun @relation(fields: [analysisRunId], references: [id], onDelete: Cascade)
-  
-  type          String      // HABIT_STOP, HABIT_START, MEDICAL
-  description   String
-  priority      Int         // 1 (Highest) to 5
+
+  type        String // HABIT_STOP | HABIT_START | MEDICAL | DIET | EXERCISE | SLEEP
+  category    String? // physical | mental | dietary | medical
+  title       String?
+  description String
+  priority    Int     // 1 (Highest) to 5
+  impactLevel String? // high | medium | low
+
+  createdAt DateTime @default(now())
+
+  @@index([analysisRunId])
+  @@index([category])
 }
+
+// ──────────────────────────────────────────────────────────
+//  DOCTOR SUMMARY
+// ──────────────────────────────────────────────────────────
 
 model DoctorSummary {
   id            String      @id @default(uuid())
   analysisRunId String      @unique
   analysisRun   AnalysisRun @relation(fields: [analysisRunId], references: [id], onDelete: Cascade)
-  
-  llmGeneratedText String   // The response from Qwen2.5
-  confidence       Float?
-  generatedAt      DateTime @default(now())
+
+  llmGeneratedText       String
+  summaryStructuredJson  Json?
+  confidence             Float?
+  generatedAt            DateTime @default(now())
 }
+
+// ──────────────────────────────────────────────────────────
+//  WHAT-IF SIMULATIONS
+// ──────────────────────────────────────────────────────────
 
 model WhatIfSimulation {
   id            String      @id @default(uuid())
-  analysisRunId String      
+  analysisRunId String
   analysisRun   AnalysisRun @relation(fields: [analysisRunId], references: [id], onDelete: Cascade)
-  
-  scenarioName  String      // e.g., "If I lose 5kg"
-  targetMetric  String      // e.g., "weight"
-  targetValue   String      // e.g., "73"
-  
-  projectedRisk String      // JSON string of the projected disease risks
-  createdAt     DateTime @default(now())
+
+  scenarioName    String
+  targetMetric    String
+  targetValue     String
+  inputChanges    Json?
+  projectedRisk   String  // JSON string
+  predictedEffects Json?
+
+  createdAt DateTime @default(now())
+}
+
+// ──────────────────────────────────────────────────────────
+//  SYMPTOM LOGS
+// ──────────────────────────────────────────────────────────
+
+model SymptomLog {
+  id            String       @id @default(uuid())
+  userId        String?
+  user          User?        @relation(fields: [userId], references: [id])
+  analysisRunId String?
+  analysisRun   AnalysisRun? @relation(fields: [analysisRunId], references: [id])
+
+  rawText        String
+  normalizedText String?
+  severity       String?  // mild | moderate | severe
+  onsetTime      String?
+  duration       String?
+  triggers       Json?
+  embeddings     Json?    // stored embedding vector for semantic search
+  decodedPatterns Json?   // matched patterns from MiniLM
+  nextSteps      Json?    // suggested next steps
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([analysisRunId])
+}
+
+// ──────────────────────────────────────────────────────────
+//  HABIT PLANS & TASKS
+// ──────────────────────────────────────────────────────────
+
+model HabitPlan {
+  id            String       @id @default(uuid())
+  userId        String?
+  user          User?        @relation(fields: [userId], references: [id])
+  analysisRunId String?
+  analysisRun   AnalysisRun? @relation(fields: [analysisRunId], references: [id])
+
+  title    String
+  priority Int       @default(1)
+  status   String    @default("active") // active | completed | paused | abandoned
+  startDate DateTime @default(now())
+  endDate   DateTime?
+
+  tasks HabitTask[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model HabitTask {
+  id          String    @id @default(uuid())
+  habitPlanId String
+  habitPlan   HabitPlan @relation(fields: [habitPlanId], references: [id], onDelete: Cascade)
+
+  title       String
+  description String?
+  difficulty  String?  // easy | medium | hard
+  streakCount Int      @default(0)
+  completed   Boolean  @default(false)
+  completedAt DateTime?
+
+  createdAt DateTime @default(now())
+}
+
+// ──────────────────────────────────────────────────────────
+//  TREND TRACKING
+// ──────────────────────────────────────────────────────────
+
+model TrendEntry {
+  id            String       @id @default(uuid())
+  userId        String?
+  user          User?        @relation(fields: [userId], references: [id])
+  analysisRunId String?
+  analysisRun   AnalysisRun? @relation(fields: [analysisRunId], references: [id])
+
+  metricName  String  // e.g. "overallScore", "bmi", "stress", "sleep"
+  metricValue Float
+  metricType  String? // score | measurement | rating
+  recordedAt  DateTime @default(now())
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([metricName])
+  @@index([recordedAt])
+}
+
+// ──────────────────────────────────────────────────────────
+//  TIMELINE EVENTS
+// ──────────────────────────────────────────────────────────
+
+model TimelineEvent {
+  id            String       @id @default(uuid())
+  userId        String?
+  user          User?        @relation(fields: [userId], references: [id])
+  analysisRunId String?
+  analysisRun   AnalysisRun? @relation(fields: [analysisRunId], references: [id])
+
+  eventType   String  // analysis | symptom | habit | warning | milestone
+  title       String
+  description String?
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([eventType])
+  @@index([createdAt])
+}
+
+// ──────────────────────────────────────────────────────────
+//  MODEL OUTPUTS (AI trace)
+// ──────────────────────────────────────────────────────────
+
+model ModelOutput {
+  id            String       @id @default(uuid())
+  analysisRunId String?
+  analysisRun   AnalysisRun? @relation(fields: [analysisRunId], references: [id])
+
+  modelName      String  // qwen2.5 | minilm
+  inputType      String  // report | doctor | symptom | habit | recommendation
+  prompt         String?
+  outputText     String?
+  structuredData Json?
+
+  createdAt DateTime @default(now())
+}
+
+// ──────────────────────────────────────────────────────────
+//  REPORT EXPORTS
+// ──────────────────────────────────────────────────────────
+
+model ReportExport {
+  id            String       @id @default(uuid())
+  userId        String?
+  user          User?        @relation(fields: [userId], references: [id])
+  analysisRunId String?
+  analysisRun   AnalysisRun? @relation(fields: [analysisRunId], references: [id])
+
+  format   String  // pdf | csv | markdown
+  filePath String?
+  status   String  @default("generated") // generating | generated | failed
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+// ──────────────────────────────────────────────────────────
+//  FAMILY PROFILES
+// ──────────────────────────────────────────────────────────
+
+model FamilyProfile {
+  id     String  @id @default(uuid())
+  userId String
+  user   User    @relation(fields: [userId], references: [id])
+
+  relation      String  // parent | grandparent | sibling | child | spouse | other
+  name          String
+  age           Int?
+  healthSignals Json?   // { conditions: [...], risks: [...] }
+  notes         String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+}
+
+// ──────────────────────────────────────────────────────────
+//  COMMUNITY AGGREGATES
+// ──────────────────────────────────────────────────────────
+
+model CommunityAggregate {
+  id             String   @id @default(uuid())
+  cohortKey      String   // e.g. "age_20_30" or "risk_high_diabetes"
+  metricName     String   // e.g. "avgScore", "avgBmi"
+  aggregateValue Float
+  sampleSize     Int      @default(0)
+  updatedAt      DateTime @updatedAt
+
+  @@unique([cohortKey, metricName])
+  @@index([cohortKey])
+}
+
+// ──────────────────────────────────────────────────────────
+//  AUDIT LOG
+// ──────────────────────────────────────────────────────────
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  eventName String   // e.g. "analysis.run", "report.export", "symptom.decode"
+  payload   Json?
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([eventName])
+  @@index([createdAt])
 }

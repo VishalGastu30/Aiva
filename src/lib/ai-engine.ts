@@ -4,7 +4,7 @@ import { pipeline } from '@xenova/transformers';
  * Singleton for the local feature-extraction pipeline using all-MiniLM-L6-v2.
  * Used for semantic search of symptom descriptions vs the knowledge base.
  */
-class EmbedderPipeline {
+export class EmbedderPipeline {
   static task = 'feature-extraction';
   static model = 'Supabase/gte-small'; // Standard fast replacement for all-MiniLM-L6-v2
   static instance: any = null;
@@ -46,7 +46,7 @@ export async function embedText(text: string): Promise<number[]> {
  */
 export async function generateClinicalReport(patientData: any, analysisResults: any): Promise<string> {
   const prompt = `
-You are an expert medical AI (Vitreous Hearth engine).
+You are an expert medical AI (Aiva engine).
 Given the following patient profile and computed disease risks, write a formal Doctor Mode summary.
 Be concise, use clinical terminology. Outline demographics, high risks, and clinical recommendations in a structured format.
 

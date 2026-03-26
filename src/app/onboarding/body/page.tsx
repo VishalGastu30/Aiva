@@ -205,7 +205,7 @@ export default function BodySnapshotPage() {
                       ? `"BMI ${bmi} is within the optimal range (18.5-24.9). Your waist-to-height ratio of ${(waist/height).toFixed(2)} ${waist/height < 0.5 ? 'indicates low visceral fat risk' : 'suggests room for improvement'}."`
                       : bmi < 18.5
                         ? `"BMI ${bmi} is below the healthy range. Consider consulting a nutritionist to build a healthy weight gain plan."`
-                        : `"BMI ${bmi} indicates elevated body composition risk. The Vitreous engine will factor this into your disease risk matrix."`
+                        : `"BMI ${bmi} indicates elevated body composition risk. The Aiva engine will factor this into your disease risk matrix."`
                     }
                   </p>
                 </div>

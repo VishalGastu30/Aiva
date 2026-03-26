@@ -60,7 +60,7 @@ export default function TrajectoryPage() {
         initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
         className="bg-card rounded-2xl p-8 border border-border/50 shadow-xl mb-8"
       >
-        <h2 className="font-heading font-bold mb-8">Vitreous Index Over Time</h2>
+        <h2 className="font-heading font-bold mb-8">Aiva Index Over Time</h2>
         <div className="flex items-end justify-around gap-4 h-48">
           {TRAJECTORY_DATA.map((d, i) => (
             <div key={d.year} className="flex flex-col items-center gap-2 flex-1">

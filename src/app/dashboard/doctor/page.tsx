@@ -57,7 +57,7 @@ export default function DoctorModePage() {
       // Build prompt string from past risk data
       const diseaseSummary = run.diseaseRisks?.map(r => `${r.diseaseName}: ${r.riskPercent}% (${r.riskLevel})`).join(', ') || 'No specific risks.';
       const prompt = `You are a medical AI assistant. Generate a beautifully structured clinical markdown summary for a patient health profile.
-Vitreous Index Score: ${run.overallScore}/100.
+Aiva Index Score: ${run.overallScore}/100.
 Elevated Risks: ${diseaseSummary}
 
 Structure the markdown with:
@@ -114,7 +114,7 @@ Keep the tone highly clinical, objective, and authoritative.`;
     doc.setTextColor(255, 106, 42); // #ff6a2a
     doc.setFont("helvetica", "bold");
     doc.setFontSize(22);
-    doc.text("Vitreous Hearth: Clinical Evaluation", 15, 20);
+    doc.text("Aiva: Clinical Evaluation", 15, 20);
 
     // Meta
     doc.setTextColor(169, 138, 127); // #a98a7f

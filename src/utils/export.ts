@@ -23,7 +23,7 @@ export function generateCSV(userData: UserData, results: InferenceResults, overa
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `Vitreous-Health-Report-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.download = `Aiva-Health-Report-${new Date().toISOString().slice(0, 10)}.csv`;
   a.click();
   URL.revokeObjectURL(url);
 }
@@ -33,7 +33,7 @@ export function generatePDF(userData: UserData, results: InferenceResults, overa
   
   doc.setFontSize(22);
   doc.setTextColor(255, 106, 42); // Primary Ember color
-  doc.text("Vitreous Hearth: AI Health Report", 20, 30);
+  doc.text("Aiva: AI Health Report", 20, 30);
   
   doc.setFontSize(12);
   doc.setTextColor(100, 100, 100);
@@ -41,7 +41,7 @@ export function generatePDF(userData: UserData, results: InferenceResults, overa
   
   doc.setFontSize(16);
   doc.setTextColor(0, 0, 0);
-  doc.text("Overall Vitreous Index: " + overallScore + " / 100", 20, 65);
+  doc.text("Overall Aiva Index: " + overallScore + " / 100", 20, 65);
   
   let y = 85;
   doc.setFontSize(14);
@@ -54,5 +54,5 @@ export function generatePDF(userData: UserData, results: InferenceResults, overa
     y += 10;
   });
 
-  doc.save(`Vitreous-Health-Report-${new Date().toISOString().slice(0,10)}.pdf`);
+  doc.save(`Aiva-Health-Report-${new Date().toISOString().slice(0,10)}.pdf`);
 }

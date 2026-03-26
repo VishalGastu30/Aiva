@@ -33,7 +33,7 @@ export function TopNavBar() {
     <nav className="fixed top-0 w-full z-50 bg-[#1d1b19]/70 backdrop-blur-xl shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
       <div className="flex justify-between items-center w-full px-8 py-4 max-w-screen-2xl mx-auto">
         <div className="text-2xl font-heading font-bold text-primary tracking-tighter">
-          Vitreous Hearth
+          Aiva
         </div>
         <div className="hidden md:flex items-center space-x-8 font-heading font-bold tracking-tight">
           <Link href="/" className={getLinkClass("/")}>

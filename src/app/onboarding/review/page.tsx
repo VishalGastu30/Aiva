@@ -30,7 +30,7 @@ export default function ReviewPage() {
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
             <span className="text-primary font-medium tracking-widest uppercase text-xs mb-4 inline-block">Pre-Analysis Summary</span>
             <h1 className="text-4xl md:text-5xl font-heading font-bold tracking-tight text-foreground mb-4">Ready for the Hearth</h1>
-            <p className="text-muted-foreground text-lg max-w-xl mx-auto">Confirm your biological footprint. Vitreous AI will correlate over 140 parameters based on this baseline.</p>
+            <p className="text-muted-foreground text-lg max-w-xl mx-auto">Confirm your biological footprint. Aiva AI will correlate over 140 parameters based on this baseline.</p>
           </motion.div>
         </header>
 

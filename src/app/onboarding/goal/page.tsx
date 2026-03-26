@@ -65,7 +65,7 @@ export default function GoalSelectionPage() {
               Define your <span className="text-primary italic">mission.</span>
             </h1>
             <p className="font-sans text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed">
-              Your health journey is unique. Select the primary objective that will anchor your Vitreous Hearth experience.
+              Your health journey is unique. Select the primary objective that will anchor your Aiva experience.
             </p>
           </motion.div>
 

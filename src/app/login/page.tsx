@@ -69,7 +69,7 @@ export default function LoginPage() {
                 onChange={e => setEmail(e.target.value)}
                 required
                 className="w-full bg-[#1d1b19] text-[#e8e1dd] pl-12 pr-4 py-4 rounded-xl border-b-2 border-transparent focus:border-[#ff6a2a] focus:outline-none transition-all placeholder:text-[#5a4138] focus:shadow-[0_4px_15px_rgba(255,106,42,0.15)]"
-                placeholder="identity@vitreous.io"
+                placeholder="identity@aiva.health"
               />
             </div>
           </div>
@@ -110,7 +110,7 @@ export default function LoginPage() {
         </form>
 
         <p className="mt-8 text-center text-sm text-[#a98a7f]">
-          New to Vitreous?{' '}
+          New to Aiva?{' '}
           <Link href="/signup" className="text-[#ffb59a] font-bold hover:text-[#ff6a2a] transition-colors">
             Establish Profile
           </Link>

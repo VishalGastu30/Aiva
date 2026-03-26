@@ -23,7 +23,7 @@ export default function SmartExtrasPage() {
         <header className="mb-12 text-center">
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
             <h1 className="text-4xl md:text-5xl font-heading font-bold tracking-tight text-foreground mb-4">Connect Your Life</h1>
-            <p className="text-muted-foreground text-lg max-w-xl mx-auto">Vitreous Hearth works best when it has a continuous stream of your biometric data. Connect your devices for real-time analysis.</p>
+            <p className="text-muted-foreground text-lg max-w-xl mx-auto">Aiva works best when it has a continuous stream of your biometric data. Connect your devices for real-time analysis.</p>
           </motion.div>
         </header>
 

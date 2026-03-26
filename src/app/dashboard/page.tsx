@@ -66,7 +66,7 @@ export default function DashboardPage() {
           <div className="absolute inset-0 bg-gradient-to-br from-[#ff6a2a]/10 to-transparent pointer-events-none" />
           <div className="absolute -bottom-20 -left-20 w-64 h-64 bg-primary/20 rounded-full blur-[80px]" />
           
-          <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-8 text-center relative z-10">Vitreous Index</h2>
+          <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-8 text-center relative z-10">Aiva Index</h2>
           
           <div className="relative flex items-center justify-center w-48 h-48 mb-6 z-10">
             <motion.div animate={{ rotate: 360 }} transition={{ duration: 20, repeat: Infinity, ease: "linear" }} className="absolute inset-0 rounded-full border border-dashed border-primary/30" />

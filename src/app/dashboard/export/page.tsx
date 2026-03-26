@@ -15,7 +15,7 @@ export default function ExportPage() {
     
     const bmi = weight / ((height / 100) ** 2);
     const lines = [
-      'VITREOUS HEARTH — HEALTH ANALYSIS REPORT',
+      'AIVA — HEALTH ANALYSIS REPORT',
       `Date: ${new Date().toLocaleDateString()}`,
       '',
       'DEMOGRAPHICS',
@@ -24,7 +24,7 @@ export default function ExportPage() {
       `Exercise: ${exercise} | Sleep: ${sleep}h | Stress: ${stress}/10`,
       `Smoking: ${smoking} | Alcohol: ${alcohol}`,
       '',
-      `VITREOUS INDEX: ${overallScore}/100`,
+      `AIVA INDEX: ${overallScore}/100`,
       '',
       'DISEASE RISK MATRIX',
       ...Object.entries(results).map(([name, r]) =>
@@ -49,7 +49,7 @@ export default function ExportPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `vitreous-health-report-${new Date().toISOString().split('T')[0]}.txt`;
+    a.download = `aiva-health-report-${new Date().toISOString().split('T')[0]}.txt`;
     a.click();
     URL.revokeObjectURL(url);
     setPdfExported(true);
@@ -66,7 +66,7 @@ export default function ExportPage() {
     
     const meta = [
       `# Patient: Age ${age}, ${gender}, ${height}cm, ${weight}kg, BMI ${bmi.toFixed(1)}`,
-      `# Vitreous Index: ${overallScore}/100`,
+      `# Aiva Index: ${overallScore}/100`,
       `# Date: ${new Date().toISOString()}`,
       '',
     ];
@@ -76,7 +76,7 @@ export default function ExportPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `vitreous-health-data-${new Date().toISOString().split('T')[0]}.csv`;
+    a.download = `aiva-health-data-${new Date().toISOString().split('T')[0]}.csv`;
     a.click();
     URL.revokeObjectURL(url);
     setCsvExported(true);

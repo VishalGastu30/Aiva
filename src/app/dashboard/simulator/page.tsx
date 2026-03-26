@@ -36,7 +36,7 @@ export default function SimulatorPage() {
             <Beaker className="text-primary w-7 h-7" />
             <h1 className="text-4xl font-heading font-bold">What-If Simulator</h1>
           </div>
-          <p className="text-muted-foreground max-w-xl">Toggle lifestyle changes to see how they affect your projected Vitreous Index in real-time.</p>
+          <p className="text-muted-foreground max-w-xl">Toggle lifestyle changes to see how they affect your projected Aiva Index in real-time.</p>
         </motion.div>
       </header>
 

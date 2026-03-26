@@ -49,7 +49,7 @@
 }
 
 :root {
-  /* Vitreous Hearth Base */
+  /* Aiva — Ember Obsidian Base */
   --background: #151311; /* surface_dim */
   --foreground: #e8e1dd; /* on_surface */
   
@@ -94,7 +94,7 @@
   --sidebar-border: #36322F;
   --sidebar-ring: #ff6a2a;
 
-  /* Charts - Vitreous Hearth Scale */
+  /* Charts — Aiva Ember Scale */
   --chart-1: #ffb59a; /* Ember */
   --chart-2: #ffb59f; /* Terracotta */
   --chart-3: #ff6a2a; /* Core Primary Container */

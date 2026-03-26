@@ -68,7 +68,7 @@ export default function LoadingAnalysisPage() {
           </div>
         </div>
 
-        <h1 className="text-3xl font-heading font-bold text-foreground mb-4 text-center">Processing Vitreous Core</h1>
+        <h1 className="text-3xl font-heading font-bold text-foreground mb-4 text-center">Processing Aiva Core</h1>
         
         <div className="w-full bg-muted rounded-full h-1.5 mb-8 overflow-hidden">
           <motion.div 
